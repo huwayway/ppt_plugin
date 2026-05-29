@@ -1,0 +1,42 @@
+openapi: 3.0.0
+info:
+  title: 批量PPT生成器
+  version: 1.0.0
+  description: 根据模板和多天菜单数据生成多个PPT文件，返回ZIP压缩包
+servers:
+  - url: https://你的域名.com
+paths:
+  /generate:
+    post:
+      summary: 生成批量PPT
+      operationId: generatePPT
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - template_url
+                - data
+              properties:
+                template_url:
+                  type: string
+                  description: PPT模板文件的下载链接
+                data:
+                  type: object
+                  description: 多天数据，格式如 {"5月28日": [...], "5月29日": [...]}
+      responses:
+        '200':
+          description: 成功生成ZIP压缩包
+          content:
+            application/zip:
+              schema:
+                type: string
+                format: binary
+  /health:
+    get:
+      summary: 健康检查
+      responses:
+        '200':
+          description: 服务正常
